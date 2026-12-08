@@ -1,3 +1,4 @@
+import { DEFAULT_AVATAR } from "../../avatar";
 import React, { useEffect, useState, useRef, useCallback } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { auth, db, storage } from "../../firebase";
@@ -61,7 +62,7 @@ function Profile() {
         const userDoc = await getDoc(doc(db, "users", userId));
         if (userDoc.exists()) {
           const data = userDoc.data();
-          setUserData({ ...data, profilePic: data.profilePic || "/profilepic.png" });
+          setUserData({ ...data, profilePic: data.profilePic || DEFAULT_AVATAR });
         } else {
           setError("User not found.");
         }

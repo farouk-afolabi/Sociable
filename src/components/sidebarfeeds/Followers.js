@@ -1,3 +1,4 @@
+import { DEFAULT_AVATAR } from "../../avatar";
 import React, { useState, useEffect } from "react";
 import { db } from "../../firebase";
 import { doc, getDoc } from "firebase/firestore";
@@ -46,7 +47,7 @@ const Followers = () => {
           const profileImage =
             userData.profilePic && userData.profilePic !== ""
               ? userData.profilePic
-              : "profilePic.png";
+              : DEFAULT_AVATAR;
           const fullName = (
             <div className="follower-info">
               <img
