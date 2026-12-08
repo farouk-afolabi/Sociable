@@ -15,6 +15,7 @@ import {
   Divider,
 } from "@mui/material";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
+import { DEMO_EMAIL, DEMO_PASSWORD } from "../../demo";
 
 function Login() {
   const navigate = useNavigate();
@@ -37,6 +38,19 @@ function Login() {
       navigate("/home");
     } catch {
       setError("Invalid credentials, please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDemoLogin = async () => {
+    setLoading(true);
+    setError("");
+    try {
+      await signInWithEmailAndPassword(auth, DEMO_EMAIL, DEMO_PASSWORD);
+      navigate("/home");
+    } catch {
+      setError("The demo account is unavailable right now. Please create an account instead.");
     } finally {
       setLoading(false);
     }
@@ -129,6 +143,17 @@ function Login() {
               sx={{ mb: 2, py: 1.5 }}
             >
               {loading ? "Signing in…" : "Sign In"}
+            </Button>
+            <Button
+              type="button"
+              variant="outlined"
+              fullWidth
+              size="large"
+              disabled={loading}
+              onClick={handleDemoLogin}
+              sx={{ py: 1.25 }}
+            >
+              Try the demo account
             </Button>
           </Box>
 

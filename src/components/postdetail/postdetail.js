@@ -1,3 +1,4 @@
+import { DEFAULT_AVATAR } from "../../avatar";
 import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
 import { db, auth } from "../../firebase";
@@ -49,7 +50,7 @@ const PostDetail = () => {
           author: userSnap.exists()
             ? `${userSnap.data().firstName} ${userSnap.data().lastName}`
             : "Unknown",
-            userProfilePic: userSnap.exists() ? userSnap.data().userProfilePic : "/profilepic.png",
+            userProfilePic: userSnap.exists() ? userSnap.data().userProfilePic : DEFAULT_AVATAR,
 
           ...postData,
         });
@@ -98,7 +99,7 @@ const PostDetail = () => {
   
       const userData = userSnap.data();
       const userName = `${userData.firstName} ${userData.lastName}`;
-      const userProfilePic = userData.userProfilePic || "/profilepic.png";
+      const userProfilePic = userData.userProfilePic || DEFAULT_AVATAR;
   
       await addDoc(collection(db, "posts", postId, "comments"), {
         text: comment,

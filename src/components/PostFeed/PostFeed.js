@@ -1,3 +1,4 @@
+import { DEFAULT_AVATAR } from "../../avatar";
 import React, { useState, useEffect, useRef, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { db, auth, storage } from "../../firebase";
@@ -242,7 +243,7 @@ function PostFeed({ title }) {
   const [newPost, setNewPost] = useState("");
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [userProfilePic, setUserProfilePic] = useState("/profilepic.png");
+  const [userProfilePic, setUserProfilePic] = useState(DEFAULT_AVATAR);
   const [userFullName, setUserFullName] = useState("Anonymous");
   const [submitting, setSubmitting] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(null); // null = idle, 0-100 = uploading
@@ -272,13 +273,13 @@ function PostFeed({ title }) {
           fullName: d.firstName && d.lastName
             ? `${d.firstName} ${d.lastName}`
             : d.businessName || "Anonymous",
-          profilePic: d.profilePic || "/profilepic.png",
+          profilePic: d.profilePic || DEFAULT_AVATAR,
         };
         userCache.current[userId] = result;
         return result;
       }
     } catch { /* ignore */ }
-    return { fullName: "Anonymous", profilePic: "/profilepic.png" };
+    return { fullName: "Anonymous", profilePic: DEFAULT_AVATAR };
   }, []);
 
   const batchGetUsers = useCallback(async (userIds) => {
@@ -296,7 +297,7 @@ function PostFeed({ title }) {
               fullName: data.firstName && data.lastName
                 ? `${data.firstName} ${data.lastName}`
                 : data.businessName || "Anonymous",
-              profilePic: data.profilePic || "/profilepic.png",
+              profilePic: data.profilePic || DEFAULT_AVATAR,
             };
           });
         })
@@ -336,7 +337,7 @@ function PostFeed({ title }) {
 
       const postsArray = validDocs.map((d) => {
         const postData = d.data();
-        const userData = cache[postData.userId] || { fullName: "Anonymous", profilePic: "/profilepic.png" };
+        const userData = cache[postData.userId] || { fullName: "Anonymous", profilePic: DEFAULT_AVATAR };
         return {
           id: d.id,
           author: userData.fullName,

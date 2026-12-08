@@ -1,3 +1,4 @@
+import { DEFAULT_AVATAR } from "../../avatar";
 import React, { useState, useEffect, useRef } from "react";
 import { db, auth } from "../../firebase";
 import {
@@ -40,19 +41,19 @@ function ProfilePost() {
     if (nameCache.current[userId]) return nameCache.current[userId];
     try {
       const userDoc = await getDoc(doc(db, "users", userId));
-      if (!userDoc.exists()) return { name: "Anonymous", profilePic: "/profilepic.png" };
+      if (!userDoc.exists()) return { name: "Anonymous", profilePic: DEFAULT_AVATAR };
       const userData = userDoc.data();
       const result = {
         name: userData.firstName && userData.lastName
           ? `${userData.firstName} ${userData.lastName}`
           : userData.businessName || "Anonymous",
-        profilePic: userData.profilePic || "/profilepic.png",
+        profilePic: userData.profilePic || DEFAULT_AVATAR,
       };
       nameCache.current[userId] = result;
       return result;
     } catch (error) {
       console.error("Error fetching user:", error);
-      return { name: "Anonymous", profilePic: "/profilepic.png" };
+      return { name: "Anonymous", profilePic: DEFAULT_AVATAR };
     }
   };
 
